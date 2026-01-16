@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amor em Ação - Gestão Social</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        darkMode: 'class',
+        theme: {
+          extend: {
+            colors: {
+              dark: {
+                bg: '#020617',
+                surface: '#0f172a',
+                border: '#1e293b',
+                input: '#1e293b'
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #020617; color: #f1f5f9; }
+        
+        @media print {
+            @page {
+                margin: 1.5cm;
+                size: auto;
+            }
+            .no-print { display: none !important; }
+            .print-only { display: block !important; }
+            
+            body { 
+                background-color: white !important; 
+                color: black !important; 
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            
+            #root { background-color: white !important; }
+            main { padding: 0 !important; background-color: white !important; }
+            
+            /* Convert dark surfaces to white with border for print */
+            .bg-dark-surface, .bg-dark-bg, .bg-slate-800, .bg-slate-900, .bg-dark-input {
+                background-color: white !important;
+                border: 1px solid #e2e8f0 !important;
+                color: black !important;
+                box-shadow: none !important;
+            }
+            
+            /* Text color corrections */
+            .text-white, .text-slate-100, .text-slate-200, .text-slate-300, .text-slate-400, .text-slate-500 {
+                color: black !important;
+            }
+            
+            /* Keep some semantic colors but make them printer friendly */
+            .text-blue-400, .text-blue-500, .text-blue-600 { color: #2563eb !important; }
+            .bg-blue-600 { background-color: #2563eb !important; color: white !important; }
+            
+            /* Forms adjustments */
+            input, textarea, select {
+                border: 1px solid #cbd5e1 !important;
+                background-color: transparent !important;
+                color: black !important;
+            }
+            
+            button { display: none !important; }
+            
+            /* Force avoid breaks inside cards */
+            .rounded-2xl, .rounded-3xl {
+                break-inside: avoid;
+                border: 1px solid #e2e8f0 !important;
+                margin-bottom: 1rem !important;
+            }
+
+            .prose { color: black !important; }
+        }
+        
+        .print-only { display: none; }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@19.0.0",
+    "react-dom": "https://esm.sh/react-dom@19.0.0",
+    "react-dom/client": "https://esm.sh/react-dom@19.0.0/client",
+    "lucide-react": "https://esm.sh/lucide-react@0.474.0",
+    "recharts": "https://esm.sh/recharts@2.15.0?external=react,react-dom",
+    "@google/genai": "https://esm.sh/@google/genai@1.3.0",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+<body class="bg-dark-bg text-slate-100">
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
