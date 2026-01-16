@@ -1,17 +1,26 @@
 
 import { SocialEntry } from "../types";
 
+/**
+ * Sanitiza strings para evitar injeção de HTML nos arquivos de exportação
+ */
+const sanitize = (str: string | undefined): string => {
+  if (!str) return "";
+  return str
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#039;");
+};
+
 export const exportToExcel = (entries: SocialEntry[], filename: string = "relatorio_amor_em_acao.xls") => {
   if (entries.length === 0) return;
 
-  // Estilos avançados para o Excel reconhecer a formatação
   const styles = `
     <style>
-      /* Estilos Gerais */
       body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
       table { border-collapse: collapse; width: 100%; }
-      
-      /* Cabeçalho do Relatório */
       .report-header { 
         background-color: #f8fafc; 
         color: #1e3a8a; 
@@ -21,8 +30,6 @@ export const exportToExcel = (entries: SocialEntry[], filename: string = "relato
         text-align: center;
         border-bottom: 3px solid #2563eb;
       }
-      
-      /* Cabeçalho da Tabela */
       th { 
         background-color: #1e3a8a; 
         color: #ffffff; 
@@ -32,8 +39,6 @@ export const exportToExcel = (entries: SocialEntry[], filename: string = "relato
         text-transform: uppercase;
         border: 1px solid #0f172a;
       }
-      
-      /* Células de Dados */
       td { 
         border: 1px solid #e2e8f0; 
         padding: 10px 8px; 
@@ -41,19 +46,8 @@ export const exportToExcel = (entries: SocialEntry[], filename: string = "relato
         vertical-align: top;
         color: #334155;
       }
-      
-      /* Linhas Alternadas (Zebra) */
       tr:nth-child(even) { background-color: #f1f5f9; }
-      
-      /* Destaques */
       .name-cell { font-weight: bold; color: #1e40af; }
-      .tag { 
-        background-color: #dbeafe; 
-        color: #1e40af; 
-        padding: 2px 5px; 
-        border-radius: 4px; 
-        font-size: 9px;
-      }
       .date-cell { white-space: nowrap; color: #64748b; }
     </style>
   `;
@@ -74,15 +68,15 @@ export const exportToExcel = (entries: SocialEntry[], filename: string = "relato
     return `
       <tr>
         <td class="date-cell">${new Date(entry.timestamp).toLocaleDateString('pt-BR')}</td>
-        <td class="name-cell">${entry.name.toUpperCase()}</td>
-        <td>${entry.phone || "-"}</td>
-        <td>${entry.address || "-"}</td>
-        <td>${profile}</td>
-        <td>${(entry.demandType || []).join(", ")}</td>
-        <td style="width: 300px; white-space: normal;">${(entry.description || "").replace(/\n/g, "<br>")}</td>
-        <td>${entry.requestDetails || "-"}</td>
-        <td>${(entry.actionsTaken || []).join(", ")}</td>
-        <td>${entry.responsibleName}</td>
+        <td class="name-cell">${sanitize(entry.name).toUpperCase()}</td>
+        <td>${sanitize(entry.phone) || "-"}</td>
+        <td>${sanitize(entry.address) || "-"}</td>
+        <td>${sanitize(profile)}</td>
+        <td>${sanitize((entry.demandType || []).join(", "))}</td>
+        <td style="width: 300px; white-space: normal;">${sanitize(entry.description).replace(/\n/g, "<br>")}</td>
+        <td>${sanitize(entry.requestDetails) || "-"}</td>
+        <td>${sanitize((entry.actionsTaken || []).join(", "))}</td>
+        <td>${sanitize(entry.responsibleName)}</td>
         <td style="font-weight: bold; color: ${entry.followUpDate ? '#ca8a04' : '#16a34a'}">
           ${entry.followUpDate ? 'Pendente' : 'Concluído'}
         </td>
@@ -99,10 +93,8 @@ export const exportToExcel = (entries: SocialEntry[], filename: string = "relato
           <x:ExcelWorkbook>
             <x:ExcelWorksheets>
               <x:ExcelWorksheet>
-                <x:Name>Atendimentos Sociais</x:Name>
-                <x:WorksheetOptions>
-                  <x:DisplayGridlines/>
-                </x:WorksheetOptions>
+                <x:Name>Atendimentos</x:Name>
+                <x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions>
               </x:ExcelWorksheet>
             </x:ExcelWorksheets>
           </x:ExcelWorkbook>

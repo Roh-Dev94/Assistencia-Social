@@ -1,5 +1,8 @@
+
 {
   "name": "ASSISTÊNCIA SOCIAL",
   "description": "Uma plataforma integrada para gestão de assistência social com suporte a linguagens Pastoral e Técnica, permitindo registro de atendimentos, geração de relatórios e insights via IA.",
-  "requestFramePermissions": []
+  "requestFramePermissions": [
+    "geolocation"
+  ]
 }
